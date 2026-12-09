@@ -6,7 +6,7 @@ function addToCart(name, price) {
 }
 
 function getShipping() {
-  let shipping = 0; // free shipping for everyone
+  let shipping = 5;
   return shipping;
 }
 
