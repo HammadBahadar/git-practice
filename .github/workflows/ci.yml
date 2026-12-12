@@ -1,0 +1,22 @@
+# CI = Continuous Integration
+# Runs the tests on every push and every Pull Request.
+name: CI
+
+on:
+  push:            # when someone pushes to any branch
+  pull_request:    # when a Pull Request is opened or updated
+
+jobs:
+  test:
+    runs-on: ubuntu-latest       # GitHub lends us a fresh Linux computer
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run the tests
+        run: node --test         # if any test fails, this step fails -> red X

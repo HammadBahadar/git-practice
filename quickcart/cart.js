@@ -28,3 +28,8 @@ function renderCart() {
   }
   document.getElementById("cart-total").textContent = "Total: $" + getTotal();
 }
+
+// Lets the test file use these functions. The browser skips this line.
+if (typeof module !== "undefined") {
+  module.exports = { cart, getShipping, getTotal };
+}
