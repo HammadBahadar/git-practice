@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>QuickCart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>QuickCart</h1>
+
+  <section id="products">
+    <button onclick="addToCart('T-shirt', 20)">Add T-shirt ($20)</button>
+    <button onclick="addToCart('Cap', 10)">Add Cap ($10)</button>
+  </section>
+
+  <section id="cart">
+    <h2>Your cart</h2>
+    <ul id="cart-items"></ul>
+    <p id="cart-total">Total: $0</p>
+  </section>
+
+  <script src="cart.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+# CD = Continuous Deployment
+# When main changes, test the code, then publish quickcart/ to GitHub Pages.
+name: Deploy
+
+on:
+  push:
+    branches: [main]     # only when main changes (after a PR is merged)
+
+permissions:
+  contents: read
+  pages: write           # allowed to publish to GitHub Pages
+  id-token: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test
+
+  deploy:
+    needs: test          # never deploy if the tests failed
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Package the website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: quickcart        # the folder that becomes the website
+      - name: Publish it
+        id: deployment
+        uses: actions/deploy-pages@v4
